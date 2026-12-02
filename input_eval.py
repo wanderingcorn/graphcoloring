@@ -109,6 +109,7 @@ def brute_force(adj, k):
 
 def load_algorithms():
     algos = {"greedy": greedy}
+    algos = {}
     for name in TEAM:
         try:
             algos[name] = getattr(importlib.import_module(name), name)

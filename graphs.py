@@ -130,7 +130,9 @@ def build_suite(seed=0):
     suite = [complete(20), cycle(100), cycle(101), grid(30, 30), crown(50), mycielski(6)]
     suite += [gnp(n, p, seed) for n in (100, 500, 1000) for p in (0.05, 0.3, 0.7)]
     suite += [regular(500, 10, seed), regular(500, 100, seed), geometric(500, 8, seed), geometric(1000, 30, seed)]
-    suite += [planted(n, k, 0.3, seed) for n in (100, 500, 1000) for k in (5, 20)]
+    # suite += [planted(n, k, 0.3, seed) for n in (100, 500, 1000) for k in (5, 20)]
+    planted_configs = [(100, 5, 0.3), (100, 20, 0.75), (500, 5, 0.3), (500, 20, 0.3), (1000, 5, 0.3), (1000, 20, 0.3)]
+    suite += [planted(n, k, p, seed) for n, k, p in planted_configs]
     return [(G.graph["name"], G) for G in suite]
 
 
